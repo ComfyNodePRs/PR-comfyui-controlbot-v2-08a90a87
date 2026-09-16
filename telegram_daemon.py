@@ -1276,7 +1276,9 @@ class ControlBot:
         name = self.comfy.upload_image(blob, f"tg_cnetmask_{uuid.uuid4().hex}.png")
         if not name:
             return MsgError("img_upload_fail")
-        self.set_cnet_settings(chat_id, mask_name=name)
+        # approving a mask means the user wants ControlNet active — enable it too,
+        # otherwise /cnet on has to be repeated after every approval
+        self.set_cnet_settings(chat_id, mask_name=name, enabled=True)
         log.info("ControlNet mask approved for chat %s: %s", chat_id, name)
         return None
 

@@ -936,6 +936,7 @@ UPLOADED.clear()
 assert bot2b._approve_mask(CHAT) is None
 st = bot2b.get_cnet_settings(CHAT)
 assert st["mask_name"].startswith("tg_cnetmask_"), st
+assert st["enabled"] is True, st
 INPUT_FILES.append(st["mask_name"])  # the upload appears in the input folder listing
 assert len(UPLOADED) == 1
 # second approve without pending -> error
